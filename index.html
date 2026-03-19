@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depression Detection · </title>
+    <!-- Google Font & icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container" id="mainContainer">
+    <!-- heading with FFA47F style -->
+    <div class="fancy-heading">
+        <h1>🧠 depression <span style="color:#FFA47F;">detection</span></h1>
+        <div class="sub"><i class="fas fa-heart" style="color:#FFA47F; margin-right:6px;"></i> person's mental care & analysis</div>
+    </div>
+
+    <!-- Home Screen with two options -->
+    <div id="homeScreen" class="screen active">
+        <div class="options-container">
+            <div class="option-card" onclick="selectOption('image')">
+                <div class="option-icon">
+                    <i class="fas fa-camera-retro"></i>
+                </div>
+                <h3>Image Analysis</h3>
+                <p>Upload a photo to analyze visual cues and emotional indicators</p>
+                <button class="option-btn image-btn">Select Image Analysis</button>
+            </div>
+            
+            <div class="option-card" onclick="selectOption('text')">
+                <div class="option-icon">
+                    <i class="fas fa-message"></i>
+                </div>
+                <h3>Text Analysis</h3>
+                <p>Write or paste text to analyze sentiment and emotional patterns</p>
+                <button class="option-btn text-btn">Select Text Analysis</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Analysis Screen -->
+    <div id="imageScreen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2><i class="fas fa-camera-retro" style="color:#FFA47F;"></i> Image Analysis</h2>
+        </div>
+        
+        <!-- upload image -->
+        <div class="upload-section">
+            <label class="upload-box" id="uploadLabel">
+                <input type="file" id="imageInput" accept="image/*">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>📸  click to upload image</span>
+                <small style="font-weight:400; color:#996644;">(jpg, png, ...)</small>
+            </label>
+            <div class="preview-wrapper">
+                <img id="preview" src="#" alt="preview">
+            </div>
+        </div>
+
+        <!-- action button -->
+        <div class="buttons single-button">
+            <button onclick="analyzeImage()" class="analyze-btn"><i class="fas fa-search"></i> analyze image</button>
+        </div>
+    </div>
+
+    <!-- Text Analysis Screen -->
+    <div id="textScreen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2><i class="fas fa-message" style="color:#FFA47F;"></i> Text Analysis</h2>
+        </div>
+        
+        <!-- text caption with nice label -->
+        <div class="text-label">
+            <i class="fas fa-pen-fancy"></i> write your thoughts
+        </div>
+        <textarea id="textInput" placeholder="express how you feel..."></textarea>
+
+        <!-- action button -->
+        <div class="buttons single-button">
+            <button onclick="analyzeText()" class="analyze-btn"><i class="fas fa-search"></i> analyze text</button>
+        </div>
+    </div>
+
+    <!-- result area (visible across all screens) -->
+    <div id="result">
+        <div class="placeholder-message">
+            <i class="fas fa-hand-holding-heart"></i>
+            <span style="font-weight:500;">your result will bloom here 🌼</span>
+        </div>
+    </div>
+    
+   
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
